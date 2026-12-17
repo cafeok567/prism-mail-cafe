@@ -1,0 +1,8 @@
+*.db
+*.sqlite*
+*.log
+*.bak*
+.env
+*secret*
+*credential*
+backup*/
