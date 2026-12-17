@@ -1,0 +1,11 @@
+#!/bin/sh
+# 把 Caddy 自动续期的 Let's Encrypt 证书同步给 Postfix/Dovecot
+DOMAIN=mail.example.com
+SRC=/var/lib/caddy/.local/share/caddy/certificates/acme-v02.api.letsencrypt.org-directory/$DOMAIN
+DST=/etc/ssl/mail
+mkdir -p "$DST"
+if ! cmp -s "$SRC/$DOMAIN.crt" "$DST/mail.crt"; then
+  install -m 644 "$SRC/$DOMAIN.crt" "$DST/mail.crt"
+  install -m 600 "$SRC/$DOMAIN.key" "$DST/mail.key"
+  systemctl reload postfix dovecot 2>/dev/null || systemctl restart postfix dovecot
+fi
