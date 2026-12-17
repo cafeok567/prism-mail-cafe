@@ -1,0 +1,16 @@
+--- /opt/prism-mail/frontend-v2/src/components/NavRail.vue.bak-20261217-manage-btn	2026-12-17 22:47:19.649842329 +0800
++++ /opt/prism-mail/frontend-v2/src/components/NavRail.vue	2026-12-17 22:47:28.000000000 +0800
+@@ -719,10 +719,11 @@
+                 <button
+                   v-if="grp.domain_id"
+                   @click.stop="grp.is_external ? store.openExternalModal() : openAddMailboxModal(grp.domain_id)"
+-                  class="pm-touch-show p-0.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] opacity-0 group-hover/hdr:opacity-100 transition"
++                  class="flex items-center gap-0.5 px-1.5 py-0.5 rounded-full border border-[var(--border-hairline)] text-[11px] leading-none text-[var(--text-primary)] hover:text-[var(--accent-emerald)] transition whitespace-nowrap"
+                   :title="grp.is_external ? '接入外部邮箱' : '新建邮箱'"
+                 >
+                   <Plus class="w-3 h-3" />
++                  <span>管理信箱</span>
+                 </button>
+                 <button
+                   v-if="store.groupingMode === 'tags' && grp.label_id && grp.label_id !== 0"
+===CADDY===
